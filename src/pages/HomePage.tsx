@@ -113,41 +113,41 @@ export function HomePage() {
           />
         </div>
 
-        {/* Bottom-Left Compact Glassmorphic Overlay (leaves central portal & 4 islands clear) */}
+        {/* Bottom-Left Compact Glassmorphic Overlay (symmetrical with bottom-right telemetry card) */}
         {!cinemaMode && (
-          <div className="pointer-events-none relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 pt-16 sm:px-6 sm:pb-8 lg:px-8">
-            <div className="max-w-lg rounded-3xl border border-white/15 bg-navy-950/60 p-5 backdrop-blur-md sm:p-7">
-              <div className="gsap-hero-stagger inline-flex items-center gap-2 rounded-full border border-aws-blue/35 bg-aws-blue/10 px-3 py-1 font-mono text-[11px] text-aws-blue">
+          <div className="pointer-events-none relative z-10 w-full px-4 pb-4 pt-16 sm:px-4">
+            <div className="max-w-md rounded-2xl border border-white/15 bg-navy-950/75 p-5 text-center backdrop-blur-xl sm:p-6">
+              <div className="gsap-hero-stagger inline-flex items-center justify-center gap-2 rounded-full border border-aws-blue/35 bg-aws-blue/10 px-3 py-1 font-mono text-[11px] text-aws-blue">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-aws-emerald" />
                 {homepage.heroBadge}
               </div>
 
-              <h1 className="gsap-hero-stagger mt-3.5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h1 className="gsap-hero-stagger mt-3 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
                 <span className="bg-gradient-to-r from-aws-orange via-amber-300 to-aws-blue bg-clip-text text-transparent">
                   {homepage.universeTitle}
                 </span>
               </h1>
 
-              <p className="gsap-hero-stagger mt-3 text-sm leading-relaxed text-slate-200">
+              <p className="gsap-hero-stagger mt-2.5 text-xs leading-relaxed text-slate-200 sm:text-sm">
                 {homepage.universeSubtitle}
               </p>
 
-              <div className="gsap-hero-stagger pointer-events-auto mt-5 flex flex-wrap gap-3">
-                <Link to="/events" className="btn-aws-primary px-4 py-2.5 text-xs sm:text-sm">
+              <div className="gsap-hero-stagger pointer-events-auto mt-4 flex flex-wrap items-center justify-center gap-3">
+                <Link to="/events" className="btn-aws-primary px-4 py-2 text-xs sm:text-sm">
                   Explore Cloud Events
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to="/collaborators" className="btn-aws-secondary px-4 py-2.5 text-xs sm:text-sm">
+                <Link to="/collaborators" className="btn-aws-secondary px-4 py-2 text-xs sm:text-sm">
                   <Handshake className="h-4 w-4 text-aws-blue" />
                   Collaborate
                 </Link>
               </div>
 
-              <div className="gsap-hero-stagger mt-5 grid grid-cols-2 gap-2 border-t border-white/10 pt-4 sm:grid-cols-4">
+              <div className="gsap-hero-stagger mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-3.5 sm:grid-cols-4">
                 {homepage.stats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-xl border border-white/10 bg-navy-900/70 p-2"
+                    className="rounded-xl border border-white/10 bg-navy-900/70 p-2 text-center"
                   >
                     <div className="font-display text-xs font-bold text-white sm:text-sm">
                       {stat.value}

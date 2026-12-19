@@ -573,29 +573,71 @@ export function AdminDashboard() {
               />
             </div>
             <div>
-              <label className="label-universe">Image URL or Uploaded Asset</label>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={eventForm.imageUrl}
-                  onChange={(e) => setEventForm({ ...eventForm, imageUrl: e.target.value })}
-                  className="input-universe"
-                />
-                <select
-                  aria-label="Pick uploaded image for event"
-                  value=""
-                  onChange={(e) => {
-                    if (e.target.value) setEventForm({ ...eventForm, imageUrl: e.target.value });
-                  }}
-                  className="input-universe w-36 shrink-0"
-                >
-                  <option value="">Pick media...</option>
-                  {overview.media.map((m) => (
-                    <option key={m.id} value={m.url}>
-                      {m.filename}
-                    </option>
-                  ))}
-                </select>
+              <label className="label-universe">Event Cover Image</label>
+              <div className="space-y-2.5 rounded-xl border border-dashed border-slate-700 bg-navy-950/60 p-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <label className="btn-secondary cursor-pointer px-4 py-2 text-xs">
+                    <Upload className="h-4 w-4" />
+                    Upload Image
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setActionError(null);
+                        try {
+                          const uploaded = await api.uploadMedia(file);
+                          setEventForm((prev) => ({ ...prev, imageUrl: uploaded.url }));
+                          await syncAll("Event image uploaded.");
+                        } catch (err) {
+                          setActionError(err instanceof Error ? err.message : "Upload failed.");
+                        }
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                  <span className="text-xs text-slate-500">or</span>
+                  <select
+                    aria-label="Pick uploaded image for event"
+                    value=""
+                    onChange={(e) => {
+                      if (e.target.value) setEventForm({ ...eventForm, imageUrl: e.target.value });
+                    }}
+                    className="input-universe w-44 shrink-0 text-xs"
+                  >
+                    <option value="">Pick existing media...</option>
+                    {overview.media.map((m) => (
+                      <option key={m.id} value={m.url}>
+                        {m.filename}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={eventForm.imageUrl}
+                    onChange={(e) => setEventForm({ ...eventForm, imageUrl: e.target.value })}
+                    placeholder="Or paste direct image URL..."
+                    className="input-universe text-xs"
+                  />
+                </div>
+
+                {eventForm.imageUrl && (
+                  <div className="mt-2 relative group overflow-hidden rounded-lg border border-slate-800 bg-navy-900">
+                    <img
+                      src={eventForm.imageUrl}
+                      alt="Event preview"
+                      className="max-h-48 w-full object-contain bg-black/20"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+                       <span className="text-white text-xs font-mono">Image Preview</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
             <div>
@@ -636,13 +678,24 @@ export function AdminDashboard() {
 
           <div className="space-y-4 lg:col-span-7">
             {overview.events.map((evt) => (
-              <div key={evt.id} className="glass-card flex items-start justify-between gap-4 p-5">
-                <div>
-                  <span className="font-mono text-xs text-aws-orange">
-                    {evt.status.toUpperCase()} • {evt.category} • {evt.date}
-                  </span>
-                  <h3 className="mt-1 font-display text-lg font-bold text-white">{evt.title}</h3>
-                  <p className="mt-1 text-xs text-slate-400">{evt.venue}</p>
+              <div key={evt.id} className="glass-card flex items-start justify-between gap-4 p-4">
+                <div className="flex min-w-0 items-start gap-4">
+                  <div className="h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-navy-850">
+                    <img
+                      src={evt.imageUrl || "/assets/placeholders/event-workshop.jpg"}
+                      alt={evt.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="font-mono text-xs text-aws-orange">
+                      {evt.status.toUpperCase()} • {evt.category} • {evt.date}
+                    </span>
+                    <h3 className="mt-1 truncate font-display text-lg font-bold text-white">
+                      {evt.title}
+                    </h3>
+                    <p className="mt-1 truncate text-xs text-slate-400">{evt.venue}</p>
+                  </div>
                 </div>
                 {canEditCore && (
                   <div className="flex shrink-0 gap-2">

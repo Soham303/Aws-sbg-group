@@ -21,6 +21,19 @@ export function AdminLogin() {
       .catch(() => setAuthStatus({ authProvider: "local", configured: false }));
   }, []);
 
+  const handleQuickLogin = async () => {
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await api.quickLoginAdmin();
+      setUser(res.user);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Quick login failed.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -87,7 +100,23 @@ export function AdminLogin() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <button
+          type="button"
+          onClick={handleQuickLogin}
+          disabled={loading}
+          className="btn-primary mt-5 w-full justify-center py-2.5 text-sm"
+        >
+          <KeyRound className="h-4 w-4" />
+          {loading ? "Signing in..." : "Quick Admin Login (No Setup Needed)"}
+        </button>
+
+        <div className="my-5 flex items-center gap-3 text-xs text-slate-500">
+          <div className="h-px flex-1 bg-slate-800" />
+          <span>or sign in with credentials</span>
+          <div className="h-px flex-1 bg-slate-800" />
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
           {authStatus?.authProvider === "cognito" ? (
             <div>
               <label htmlFor="cognito-token" className="label-universe">

@@ -90,6 +90,10 @@ export const api = {
   // Admin Auth
   getAuthStatus: () => request<{ authProvider: string; configured: boolean }>("/api/auth/status"),
   getSession: () => request<{ authenticated: boolean; user: SessionUser | null }>("/api/auth/me"),
+  quickLoginAdmin: () =>
+    request<{ authenticated: boolean; user: SessionUser }>("/api/auth/quick-login", {
+      method: "POST",
+    }),
   loginLocal: (email: string, password: string) =>
     request<{ authenticated: boolean; user: SessionUser }>("/api/auth/login", {
       method: "POST",
